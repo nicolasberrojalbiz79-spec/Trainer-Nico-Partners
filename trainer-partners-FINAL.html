@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trainer Partners</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚡%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     TRAINER PARTNERS — APP COMPLETA EN UN SOLO ARCHIVO
+     Solo editás el bloque CONFIG de abajo para personalizar.
+     ============================================================ -->
+
+<style>
+:root {
+  --tp-primary: #00E5D1;
+  --tp-primary-glow: rgba(0, 229, 209, 0.25);
+  --tp-primary-soft: rgba(0, 229, 209, 0.10);
+  --tp-bg: #0A0A0F;
+  --tp-bg-elevated: #12121A;
+  --tp-surface: #16161F;
+  --tp-surface-hover: #1C1C28;
+  --tp-border: rgba(255, 255, 255, 0.06);
+  --tp-border-strong: rgba(255, 255, 255, 0.12);
+  --tp-text: #FFFFFF;
+  --tp-text-muted: #8B8B9A;
+  --tp-text-dim: #5B5B6A;
+  --tp-danger: #FF4757;
+  --tp-success: #2ED573;
+  --tp-radius-sm: 8px;
+  --tp-radius: 14px;
+  --tp-radius-lg: 22px;
+  --tp-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --tp-shadow-glow: 0 8px 40px var(--tp-primary-glow);
+  --tp-transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--tp-bg);
+  color: var(--tp-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+.tp-bg-ambient {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, var(--tp-primary-soft) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 90% 90%, var(--tp-primary-soft) 0%, transparent 60%);
+  opacity: 0.7;
+}
+.tp-topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 28px;
+  background: rgba(10, 10, 15, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--tp-border);
+}
+.tp-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--tp-text); text-decoration: none; }
+.tp-brand-logo {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--tp-primary), #00B8A9);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #001A18; font-weight: 800;
+  box-shadow: 0 4px 16px var(--tp-primary-glow); overflow: hidden;
+}
+.tp-brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+.tp-brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.tp-brand-sub { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--tp-primary); font-weight: 600; margin-top: 3px; }
+.tp-nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.tp-nav-btn {
+  padding: 9px 16px; border-radius: 99px; border: 1px solid transparent;
+  background: transparent; color: var(--tp-text-muted);
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all 0.2s var(--tp-transition);
+}
+.tp-nav-btn:hover { color: var(--tp-text); background: var(--tp-surface); }
+.tp-nav-btn.active { background: var(--tp-primary-soft); color: var(--tp-primary); border-color: rgba(0, 229, 209, 0.2); }
+.tp-user-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 8px 6px 14px; background: var(--tp-surface);
+  border: 1px solid var(--tp-border); border-radius: 99px;
+  font-size: 12px; font-weight: 500; color: var(--tp-text-muted);
+}
+.tp-user-pill .avatar {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--tp-primary), #00B8A9);
+  color: #001A18; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 11px;
+}
+.tp-main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 32px 20px 80px; }
+.tp-page-title { font-size: clamp(28px, 5vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 8px; }
+.tp-page-sub { font-size: 15px; color: var(--tp-text-muted); margin-bottom: 32px; max-width: 600px; line-height: 1.5; }
+
+/* AUTH */
+.tp-auth-wrap { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.tp-auth-card {
+  width: 100%; max-width: 440px;
+  background: linear-gradient(180deg, var(--tp-bg-elevated) 0%, var(--tp-surface) 100%);
+  border: 1px solid var(--tp-border); border-radius: var(--tp-radius-lg);
+  padding: 40px 32px; box-shadow: var(--tp-shadow);
+}
+.tp-auth-logo {
+  width: 60px; height: 60px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--tp-primary), #00B8A9);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; color: #001A18; margin: 0 auto 20px;
+  box-shadow: 0 8px 28px var(--tp-primary-glow); overflow: hidden;
+}
+.tp-auth-logo img { width: 100%; height: 100%; object-fit: cover; }
+.tp-auth-title { text-align: center; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+.tp-auth-sub { text-align: center; color: var(--tp-text-muted); font-size: 14px; margin-bottom: 28px; }
+.tp-auth-tabs {
+  display: flex; background: var(--tp-bg); border-radius: 99px;
+  padding: 4px; margin-bottom: 24px; border: 1px solid var(--tp-border);
+}
+.tp-auth-tab {
+  flex: 1; padding: 10px 12px; border: none; background: transparent;
+  color: var(--tp-text-muted); font-family: inherit; font-size: 13px; font-weight: 600;
+  border-radius: 99px; cursor: pointer; transition: all 0.2s var(--tp-transition);
+}
+.tp-auth-tab.active { background: var(--tp-primary); color: #001A18; box-shadow: 0 4px 16px var(--tp-primary-glow); }
+.tp-auth-foot { text-align: center; margin-top: 18px; font-size: 13px; color: var(--tp-text-muted); }
+.tp-auth-foot a { color: var(--tp-primary); text-decoration: none; font-weight: 600; cursor: pointer; }
+
+/* FORM */
+.tp-field { margin-bottom: 14px; }
+.tp-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--tp-text-muted); margin-bottom: 8px; }
+.tp-input, .tp-select, .tp-textarea {
+  width: 100%; background: var(--tp-bg);
+  border: 1px solid var(--tp-border-strong); color: var(--tp-text);
+  padding: 13px 16px; border-radius: var(--tp-radius-sm);
+  font-family: inherit; font-size: 14.5px; font-weight: 400;
+  outline: none; transition: all 0.2s var(--tp-transition);
+}
+.tp-input:focus, .tp-select:focus, .tp-textarea:focus { border-color: var(--tp-primary); box-shadow: 0 0 0 3px var(--tp-primary-soft); }
+.tp-input::placeholder { color: var(--tp-text-dim); }
+.tp-textarea { resize: vertical; min-height: 90px; }
+
+.tp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 24px; border-radius: var(--tp-radius-sm); border: none;
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s var(--tp-transition); white-space: nowrap;
+}
+.tp-btn-primary { background: linear-gradient(135deg, var(--tp-primary), #00B8A9); color: #001A18; box-shadow: 0 4px 18px var(--tp-primary-glow); }
+.tp-btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 24px var(--tp-primary-glow); }
+.tp-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.tp-btn-secondary { background: var(--tp-surface); color: var(--tp-text); border: 1px solid var(--tp-border-strong); }
+.tp-btn-secondary:hover { background: var(--tp-surface-hover); }
+.tp-btn-ghost { background: transparent; color: var(--tp-text-muted); }
+.tp-btn-ghost:hover { color: var(--tp-text); background: var(--tp-surface); }
+.tp-btn-danger { background: rgba(255, 71, 87, 0.1); color: var(--tp-danger); border: 1px solid rgba(255, 71, 87, 0.25); }
+.tp-btn-danger:hover { background: rgba(255, 71, 87, 0.2); }
+.tp-btn-block { width: 100%; }
+.tp-btn-sm { padding: 8px 14px; font-size: 12.5px; }
+
+/* GRID + CARDS */
+.tp-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.tp-brand-card {
+  position: relative; background: linear-gradient(180deg, var(--tp-bg-elevated) 0%, var(--tp-surface) 100%);
+  border: 1px solid var(--tp-border); border-radius: var(--tp-radius);
+  padding: 22px; transition: all 0.3s var(--tp-transition);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.tp-brand-card:hover { transform: translateY(-4px); border-color: var(--tp-primary); box-shadow: var(--tp-shadow-glow); }
+.tp-brand-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--tp-primary), transparent);
+  opacity: 0; transition: opacity 0.3s var(--tp-transition);
+}
+.tp-brand-card:hover::before { opacity: 1; }
+.tp-brand-card .logo {
+  width: 56px; height: 56px; border-radius: 12px;
+  background: var(--tp-bg); border: 1px solid var(--tp-border);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px; overflow: hidden; font-size: 26px;
+}
+.tp-brand-card .logo img { width: 100%; height: 100%; object-fit: cover; }
+.tp-brand-card .category { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--tp-primary); margin-bottom: 6px; }
+.tp-brand-card .name { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; line-height: 1.2; }
+.tp-brand-card .desc { font-size: 13px; color: var(--tp-text-muted); line-height: 1.5; margin-bottom: 18px; flex: 1; }
+.tp-brand-card .discount-badge {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  background: var(--tp-primary-soft); color: var(--tp-primary);
+  padding: 6px 12px; border-radius: 99px; font-weight: 700; font-size: 13px;
+  margin-bottom: 16px; align-self: flex-start;
+}
+.tp-brand-card .discount-badge .pct { font-size: 18px; }
+
+.tp-status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 99px;
+}
+.tp-status-pill.on { background: rgba(46, 213, 115, 0.12); color: var(--tp-success); }
+.tp-status-pill.off { background: rgba(139, 139, 154, 0.12); color: var(--tp-text-muted); }
+.tp-status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* STATS */
+.tp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.tp-stat {
+  background: linear-gradient(180deg, var(--tp-bg-elevated) 0%, var(--tp-surface) 100%);
+  border: 1px solid var(--tp-border); border-radius: var(--tp-radius); padding: 22px;
+}
+.tp-stat-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--tp-text-muted); margin-bottom: 10px; }
+.tp-stat-value { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--tp-text); }
+.tp-stat-value .accent { color: var(--tp-primary); }
+.tp-stat-trend { font-size: 12px; color: var(--tp-text-muted); margin-top: 6px; }
+
+/* TABLE */
+.tp-table-wrap { background: var(--tp-bg-elevated); border: 1px solid var(--tp-border); border-radius: var(--tp-radius); overflow: hidden; overflow-x: auto; }
+.tp-table { width: 100%; border-collapse: collapse; }
+.tp-table th { background: var(--tp-surface); padding: 14px 18px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--tp-text-muted); border-bottom: 1px solid var(--tp-border); white-space: nowrap; }
+.tp-table td { padding: 14px 18px; border-bottom: 1px solid var(--tp-border); font-size: 14px; color: var(--tp-text); }
+.tp-table tbody tr:last-child td { border-bottom: none; }
+.tp-table tbody tr:hover { background: var(--tp-surface); }
+
+/* MODAL */
+.tp-modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px); z-index: 100;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px; overflow-y: auto;
+}
+.tp-modal-bg.show { display: flex; }
+.tp-modal {
+  background: var(--tp-bg-elevated); border: 1px solid var(--tp-border-strong);
+  border-radius: var(--tp-radius-lg); width: 100%; max-width: 520px;
+  padding: 28px; box-shadow: var(--tp-shadow); max-height: 90vh; overflow-y: auto;
+}
+.tp-modal-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
+.tp-modal-sub { color: var(--tp-text-muted); font-size: 13px; margin-bottom: 22px; }
+.tp-modal-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+
+/* TOAST */
+#tp-toast {
+  position: fixed; top: 24px; left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  padding: 12px 22px; border-radius: 99px;
+  font-size: 14px; font-weight: 600; color: #fff; z-index: 1000;
+  box-shadow: var(--tp-shadow); transition: transform 0.3s var(--tp-transition);
+  white-space: nowrap; max-width: 90vw;
+}
+#tp-toast.show { transform: translateX(-50%) translateY(0); }
+#tp-toast.ok { background: linear-gradient(135deg, var(--tp-success), #1ABC57); }
+#tp-toast.err { background: linear-gradient(135deg, var(--tp-danger), #E84256); }
+#tp-toast.info { background: linear-gradient(135deg, var(--tp-primary), #00B8A9); color: #001A18; }
+
+/* LOADER + EMPTY */
+.tp-loader { display: inline-block; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: tp-spin 0.7s linear infinite; vertical-align: middle; }
+@keyframes tp-spin { to { transform: rotate(360deg); } }
+.tp-empty { text-align: center; padding: 60px 20px; color: var(--tp-text-muted); }
+.tp-empty .ic { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+
+/* TOOLBAR + SEARCH */
+.tp-toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 22px; flex-wrap: wrap; }
+.tp-search { flex: 1; min-width: 220px; position: relative; }
+.tp-search input { padding-left: 40px; }
+.tp-search::before { content: '🔍'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; opacity: 0.5; }
+
+/* COUPON ROW */
+.tp-coupon-row {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--tp-bg-elevated); border: 1px solid var(--tp-border);
+  border-radius: var(--tp-radius); padding: 16px 18px; margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.tp-coupon-row .logo { width: 44px; height: 44px; border-radius: 10px; background: var(--tp-bg); border: 1px solid var(--tp-border); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; flex-shrink: 0; }
+.tp-coupon-row .logo img { width: 100%; height: 100%; object-fit: cover; }
+.tp-coupon-row .info { flex: 1; min-width: 180px; }
+.tp-coupon-row .info .name { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+.tp-coupon-row .info .meta { font-size: 12px; color: var(--tp-text-muted); display: flex; gap: 12px; flex-wrap: wrap; }
+.tp-coupon-row .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: var(--tp-primary); background: var(--tp-primary-soft); padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+
+/* VIEWS */
+.tp-view { display: none; }
+.tp-view.active { display: block; }
+.tp-hidden { display: none !important; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .tp-topbar { padding: 14px 16px; }
+  .tp-brand-sub { display: none; }
+  .tp-nav-btn { padding: 8px 12px; font-size: 12px; }
+  .tp-main { padding: 24px 16px 80px; }
+  .tp-grid { grid-template-columns: 1fr; }
+  .tp-auth-card { padding: 28px 22px; }
+  .tp-modal { padding: 22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="tp-bg-ambient"></div>
+<div id="tp-toast"></div>
+
+<!-- ========== AUTH VIEW ========== -->
+<div id="view-auth" class="tp-view active">
+  <div class="tp-auth-wrap">
+    <div class="tp-auth-card">
+      <div class="tp-auth-logo" id="auth-logo">⚡</div>
+      <div class="tp-auth-title" id="auth-title">Bienvenido</div>
+      <div class="tp-auth-sub" id="auth-sub">Beneficios exclusivos para socios</div>
+      <div class="tp-auth-tabs">
+        <button class="tp-auth-tab active" id="tab-login" onclick="showAuthTab('login')">Ingresar</button>
+        <button class="tp-auth-tab" id="tab-register" onclick="showAuthTab('register')">Crear cuenta</button>
+      </div>
+      <div id="form-login">
+        <div class="tp-field"><label class="tp-label">Email</label><input class="tp-input" type="email" id="login-email" placeholder="tu@email.com"></div>
+        <div class="tp-field"><label class="tp-label">Contraseña</label><input class="tp-input" type="password" id="login-pw" placeholder="••••••••"></div>
+        <button class="tp-btn tp-btn-primary tp-btn-block" id="btn-login" onclick="doLogin()">Ingresar</button>
+        <div class="tp-auth-foot"><a onclick="recover()">¿Olvidaste tu contraseña?</a></div>
+      </div>
+      <div id="form-register" class="tp-hidden">
+        <div class="tp-field"><label class="tp-label">Nombre</label><input class="tp-input" type="text" id="r-nombre" placeholder="Tu nombre"></div>
+        <div class="tp-field"><label class="tp-label">Apellido</label><input class="tp-input" type="text" id="r-apellido" placeholder="Tu apellido"></div>
+        <div class="tp-field"><label class="tp-label">Teléfono / WhatsApp</label><input class="tp-input" type="tel" id="r-tel" placeholder="+54 9 11 1234 5678"></div>
+        <div class="tp-field"><label class="tp-label">Email</label><input class="tp-input" type="email" id="r-email" placeholder="tu@email.com"></div>
+        <div class="tp-field"><label class="tp-label">Contraseña (mín. 6)</label><input class="tp-input" type="password" id="r-pw" placeholder="••••••••"></div>
+        <button class="tp-btn tp-btn-primary tp-btn-block" id="btn-register" onclick="doRegister()">Crear mi cuenta</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== APP SHELL (logueado) ========== -->
+<div id="view-app" class="tp-view">
+  <header class="tp-topbar">
+    <a class="tp-brand" onclick="goView('catalog')">
+      <div class="tp-brand-logo" id="topbar-logo">⚡</div>
+      <div>
+        <div class="tp-brand-name" id="topbar-name">Trainer Partners</div>
+        <div class="tp-brand-sub">Trainer Partners</div>
+      </div>
+    </a>
+    <nav class="tp-nav" id="topbar-nav"></nav>
+  </header>
+
+  <main class="tp-main">
+    <!-- CATALOG -->
+    <section id="page-catalog" class="tp-view active">
+      <h1 class="tp-page-title" id="catalog-title">Beneficios exclusivos</h1>
+      <p class="tp-page-sub" id="catalog-sub">Descuentos en marcas seleccionadas, solo por ser parte de tu gym</p>
+      <div class="tp-toolbar">
+        <div class="tp-search"><input class="tp-input" type="text" id="search-input" placeholder="Buscar marca o categoría..."></div>
+      </div>
+      <div id="brands-grid"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="page-history" class="tp-view">
+      <h1 class="tp-page-title">Mis cupones</h1>
+      <p class="tp-page-sub">Tu historial completo. Descargá nuevamente el que necesites.</p>
+      <div id="history-list"></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="page-admin" class="tp-view">
+      <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+        <button class="tp-nav-btn active" data-atab="dashboard" onclick="switchAdminTab('dashboard')">📊 Dashboard</button>
+        <button class="tp-nav-btn" data-atab="brands" onclick="switchAdminTab('brands')">🏷️ Marcas</button>
+        <button class="tp-nav-btn" data-atab="coupons" onclick="switchAdminTab('coupons')">🎟️ Cupones emitidos</button>
+      </div>
+
+      <div id="atab-dashboard">
+        <h1 class="tp-page-title">Dashboard</h1>
+        <p class="tp-page-sub">Estado del sistema en tiempo real.</p>
+        <div class="tp-stats" id="stats-grid"><div class="tp-stat"><div class="tp-stat-label">Cargando...</div></div></div>
+      </div>
+
+      <div id="atab-brands" class="tp-hidden">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom: 20px;">
+          <div>
+            <h1 class="tp-page-title">Marcas</h1>
+            <p class="tp-page-sub">Gestioná los partners y descuentos.</p>
+          </div>
+          <button class="tp-btn tp-btn-primary" onclick="openBrandModal()">+ Nueva marca</button>
+        </div>
+        <div class="tp-table-wrap">
+          <table class="tp-table" id="brands-table">
+            <thead><tr><th></th><th>Marca</th><th>Categoría</th><th>Descuento</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody><tr><td colspan="6" style="text-align:center; padding: 40px;">Cargando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="atab-coupons" class="tp-hidden">
+        <h1 class="tp-page-title">Cupones emitidos</h1>
+        <p class="tp-page-sub">Histórico completo de cupones generados por tus socios.</p>
+        <div class="tp-table-wrap">
+          <table class="tp-table" id="coupons-table">
+            <thead><tr><th>Código</th><th>Socio</th><th>Marca</th><th>Descuento</th><th>Fecha</th><th>Estado</th></tr></thead>
+            <tbody><tr><td colspan="6" style="text-align:center; padding: 40px;">Cargando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL — Cupón generado -->
+<div id="modal-coupon" class="tp-modal-bg">
+  <div class="tp-modal" style="max-width:560px">
+    <div class="tp-modal-title">Tu cupón está listo ✨</div>
+    <div class="tp-modal-sub">Descargalo y presentalo en la marca para activar el beneficio.</div>
+    <div id="coupon-preview" style="text-align:center; margin: 16px 0; background:#000; border-radius: var(--tp-radius); padding: 12px; max-height: 60vh; overflow-y: auto;"></div>
+    <div class="tp-modal-actions">
+      <button class="tp-btn tp-btn-primary" onclick="downloadPNG()">⬇ PNG</button>
+      <button class="tp-btn tp-btn-secondary" onclick="downloadPDF()">⬇ PDF</button>
+      <button class="tp-btn tp-btn-ghost" onclick="closeModal('modal-coupon')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL — Brand CRUD -->
+<div id="modal-brand" class="tp-modal-bg">
+  <div class="tp-modal">
+    <div class="tp-modal-title" id="brand-modal-title">Nueva marca</div>
+    <div class="tp-modal-sub">Se guarda automáticamente en tu Google Sheet.</div>
+    <input type="hidden" id="b-id">
+    <div class="tp-field"><label class="tp-label">Logo (URL)</label><input class="tp-input" type="url" id="b-logo" placeholder="https://..."></div>
+    <div class="tp-field"><label class="tp-label">Nombre de la marca</label><input class="tp-input" type="text" id="b-nombre" placeholder="Ej: Atleta Pro"></div>
+    <div class="tp-field"><label class="tp-label">Categoría</label><input class="tp-input" type="text" id="b-categoria" placeholder="Ej: Ropa deportiva"></div>
+    <div class="tp-field"><label class="tp-label">Descuento (con %)</label><input class="tp-input" type="text" id="b-descuento" placeholder="Ej: 20%"></div>
+    <div class="tp-field"><label class="tp-label">Link web o Instagram</label><input class="tp-input" type="url" id="b-link" placeholder="https://..."></div>
+    <div class="tp-field"><label class="tp-label">Descripción</label><textarea class="tp-textarea" id="b-descripcion"></textarea></div>
+    <div class="tp-field"><label class="tp-label">Estado</label><select class="tp-select" id="b-estado"><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select></div>
+    <div class="tp-modal-actions">
+      <button class="tp-btn tp-btn-primary" onclick="saveBrand()" id="b-save">Guardar</button>
+      <button class="tp-btn tp-btn-ghost" onclick="closeModal('modal-brand')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Librerías externas -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  ⚙️  CONFIG — EDITAR SOLO ESTE BLOQUE                    ║
+   ╚══════════════════════════════════════════════════════════╝ */
+
+const TP_CONFIG = {
+
+  // === IDENTIDAD DEL GIMNASIO ===
+  gymName: "Best Club Fitness & Wellness",
+  gymTagline: "Beneficios exclusivos para nuestros socios",
+  gymLogo: "",                        // URL del logo del gym (vacío = usar emoji)
+  gymLogoEmoji: "⚡",                  // fallback si no hay logo
+
+  // === COLORES ===
+  primaryColor: "#00E5D1",            // turquesa eléctrico (cambialo por el color de cada gym)
+
+  // === CONTACTO ===
+  whatsapp: "+5491123456789",
+  instagram: "@bestclub.fitness",
+  website: "https://bestclub.fit",
+
+  // === BACKEND (Google Apps Script) ===
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxz1XWk-yxm3LgkKhrh9JD9Nl9Vcke39HXAoBmlyLayGD5biiYlPGQcOY_CoibZL6wE/exec",
+
+  // === ADMIN ===
+  adminEmails: ["admin@bestclub.fit"],   // emails con acceso al panel admin
+
+  // === CUPÓN ===
+  couponPrefix: "TN",                  // TN-A7K91P-2026
+};
+
+/* ============================================================
+   APP — No tocar nada de acá para abajo
+   ============================================================ */
+
+/* === Aplicar branding === */
+(function applyBranding() {
+  const root = document.documentElement;
+  root.style.setProperty('--tp-primary', TP_CONFIG.primaryColor);
+  const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(TP_CONFIG.primaryColor);
+  if (m) {
+    const r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
+    root.style.setProperty('--tp-primary-glow', `rgba(${r},${g},${b},0.25)`);
+    root.style.setProperty('--tp-primary-soft', `rgba(${r},${g},${b},0.10)`);
+  }
+  document.title = TP_CONFIG.gymName + " · Trainer Partners";
+  const setLogo = (el) => {
+    if (!el) return;
+    if (TP_CONFIG.gymLogo) el.innerHTML = `<img src="${TP_CONFIG.gymLogo}" alt="logo">`;
+    else el.textContent = TP_CONFIG.gymLogoEmoji || '⚡';
+  };
+  setLogo(document.getElementById('auth-logo'));
+  setLogo(document.getElementById('topbar-logo'));
+  document.getElementById('auth-title').textContent = TP_CONFIG.gymName;
+  document.getElementById('auth-sub').textContent = TP_CONFIG.gymTagline || 'Beneficios exclusivos';
+  document.getElementById('topbar-name').textContent = TP_CONFIG.gymName;
+})();
+
+/* === Toast === */
+function toast(msg, type = 'ok') {
+  const el = document.getElementById('tp-toast');
+  el.textContent = msg;
+  el.className = type + ' show';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = type; }, 2800);
+}
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function fmtDate(d) {
+  if (!d) return '';
+  const dt = new Date(d);
+  if (isNaN(dt)) return d;
+  return dt.toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+/* === Sesión === */
+const SESSION_KEY = 'tp_session_v1';
+function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; } }
+function setSession(u) { localStorage.setItem(SESSION_KEY, JSON.stringify(u)); }
+function clearSession() { localStorage.removeItem(SESSION_KEY); }
+function isAdmin() {
+  const s = getSession();
+  if (!s) return false;
+  return TP_CONFIG.adminEmails.map(e => e.toLowerCase()).includes((s.email || '').toLowerCase());
+}
+function logout() {
+  clearSession();
+  document.getElementById('view-app').classList.remove('active');
+  document.getElementById('view-auth').classList.add('active');
+}
+
+/* === API === */
+async function apiCall(action, payload = {}) {
+  if (!TP_CONFIG.appsScriptUrl || TP_CONFIG.appsScriptUrl.startsWith('PEGAR')) {
+    throw new Error("Falta configurar appsScriptUrl en el bloque CONFIG");
+  }
+  const res = await fetch(TP_CONFIG.appsScriptUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, payload }),
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || "Error del servidor");
+  return data;
+}
+const API = {
+  register: (d) => apiCall('register', d),
+  login:    (d) => apiCall('login', d),
+  recover:  (e) => apiCall('recover', { email: e }),
+  listActiveBrands: () => apiCall('listActiveBrands'),
+  listBrands:       () => apiCall('listBrands'),
+  createBrand: (d) => apiCall('createBrand', d),
+  updateBrand: (d) => apiCall('updateBrand', d),
+  deleteBrand: (id) => apiCall('deleteBrand', { id }),
+  toggleBrand: (id) => apiCall('toggleBrand', { id }),
+  createCoupon:  (d) => apiCall('createCoupon', d),
+  listMyCoupons: (userId) => apiCall('listMyCoupons', { userId }),
+  listAllCoupons: () => apiCall('listAllCoupons'),
+  stats: () => apiCall('stats'),
+};
+
+/* === Navegación === */
+let currentPage = 'catalog';
+function mountTopbarNav() {
+  const s = getSession();
+  const admin = isAdmin();
+  const initials = s ? (s.nombre || 'U').charAt(0).toUpperCase() : '';
+  document.getElementById('topbar-nav').innerHTML = `
+    <button class="tp-nav-btn ${currentPage === 'catalog' ? 'active' : ''}" onclick="goView('catalog')">Beneficios</button>
+    <button class="tp-nav-btn ${currentPage === 'history' ? 'active' : ''}" onclick="goView('history')">Mis cupones</button>
+    ${admin ? `<button class="tp-nav-btn ${currentPage === 'admin' ? 'active' : ''}" onclick="goView('admin')">Admin</button>` : ''}
+    <span class="tp-user-pill"><span class="avatar">${initials}</span>${escapeHtml(s.nombre || '')}</span>
+    <button class="tp-nav-btn" onclick="logout()">Salir</button>
+  `;
+}
+function goView(page) {
+  currentPage = page;
+  ['catalog', 'history', 'admin'].forEach(p => {
+    document.getElementById('page-' + p).classList.toggle('active', p === page);
+  });
+  mountTopbarNav();
+  if (page === 'catalog') loadBrandsForCatalog();
+  if (page === 'history') loadHistory();
+  if (page === 'admin')   { switchAdminTab('dashboard'); }
+}
+
+function enterApp() {
+  document.getElementById('view-auth').classList.remove('active');
+  document.getElementById('view-app').classList.add('active');
+  goView('catalog');
+}
+
+/* === AUTH ACTIONS === */
+function showAuthTab(which) {
+  document.getElementById('tab-login').classList.toggle('active', which === 'login');
+  document.getElementById('tab-register').classList.toggle('active', which === 'register');
+  document.getElementById('form-login').classList.toggle('tp-hidden', which !== 'login');
+  document.getElementById('form-register').classList.toggle('tp-hidden', which !== 'register');
+}
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pw = document.getElementById('login-pw').value;
+  if (!email || !pw) { toast('Completá email y contraseña', 'err'); return; }
+  const btn = document.getElementById('btn-login');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="tp-loader"></span> Ingresando...';
+  try {
+    const res = await API.login({ email, password: pw });
+    setSession(res.user);
+    toast('¡Bienvenido!', 'ok');
+    setTimeout(enterApp, 400);
+  } catch (e) {
+    toast(e.message, 'err');
+    btn.disabled = false;
+    btn.textContent = 'Ingresar';
+  }
+}
+async function doRegister() {
+  const nombre = document.getElementById('r-nombre').value.trim();
+  const apellido = document.getElementById('r-apellido').value.trim();
+  const telefono = document.getElementById('r-tel').value.trim();
+  const email = document.getElementById('r-email').value.trim();
+  const password = document.getElementById('r-pw').value;
+  if (!nombre || !email || !password) { toast('Completá nombre, email y contraseña', 'err'); return; }
+  if (password.length < 6) { toast('La contraseña debe tener al menos 6 caracteres', 'err'); return; }
+  const btn = document.getElementById('btn-register');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="tp-loader"></span> Creando...';
+  try {
+    const res = await API.register({ nombre, apellido, telefono, email, password });
+    setSession(res.user);
+    toast('Cuenta creada ✨', 'ok');
+    setTimeout(enterApp, 500);
+  } catch (e) {
+    toast(e.message, 'err');
+    btn.disabled = false;
+    btn.textContent = 'Crear mi cuenta';
+  }
+}
+async function recover() {
+  const email = prompt('Ingresá tu email:');
+  if (!email) return;
+  try {
+    const res = await API.recover(email);
+    toast(res.hint || 'Listo', 'info');
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+}
+
+/* === CATALOG === */
+let allBrands = [];
+async function loadBrandsForCatalog() {
+  const grid = document.getElementById('brands-grid');
+  grid.className = '';
+  grid.innerHTML = `<div class="tp-empty"><div class="ic">⏳</div>Cargando beneficios...</div>`;
+  try {
+    const res = await API.listActiveBrands();
+    allBrands = res.brands || [];
+    renderCatalog();
+  } catch (e) {
+    grid.innerHTML = `<div class="tp-empty"><div class="ic">⚠️</div>${escapeHtml(e.message)}</div>`;
+  }
+}
+function renderCatalog() {
+  const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+  const list = allBrands.filter(b => {
+    if (!q) return true;
+    return (b.nombre || '').toLowerCase().includes(q) || (b.categoria || '').toLowerCase().includes(q);
+  });
+  const grid = document.getElementById('brands-grid');
+  if (!list.length) {
+    grid.className = '';
+    grid.innerHTML = `<div class="tp-empty"><div class="ic">🔍</div>No hay beneficios que coincidan.</div>`;
+    return;
+  }
+  grid.className = 'tp-grid';
+  grid.innerHTML = list.map(b => {
+    const desc = b.descuento || '';
+    const discDisplay = /%/.test(desc) ? desc : desc + '%';
+    const logoHtml = b.logo
+      ? `<img src="${escapeHtml(b.logo)}" alt="${escapeHtml(b.nombre)}">`
+      : (b.nombre || '?').charAt(0).toUpperCase();
+    return `
+      <div class="tp-brand-card">
+        <div class="logo">${logoHtml}</div>
+        <div class="category">${escapeHtml(b.categoria || 'Marca')}</div>
+        <div class="name">${escapeHtml(b.nombre || '')}</div>
+        <div class="discount-badge"><span class="pct">${escapeHtml(discDisplay)}</span> OFF</div>
+        <div class="desc">${escapeHtml(b.descripcion || '')}</div>
+        <button class="tp-btn tp-btn-primary tp-btn-block" onclick="generateCoupon('${b.id}')">Generar cupón</button>
+      </div>
+    `;
+  }).join('');
+}
+document.getElementById('search-input').addEventListener('input', () => { if (allBrands.length) renderCatalog(); });
+
+/* === COUPON ENGINE === */
+let lastCanvas = null, lastCode = null;
+
+function generateCode() {
+  const prefix = TP_CONFIG.couponPrefix || 'TN';
+  const year = new Date().getFullYear();
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let mid = '';
+  for (let i = 0; i < 6; i++) mid += chars[Math.floor(Math.random() * chars.length)];
+  return `${prefix}-${mid}-${year}`;
+}
+function loadImage(src) {
+  return new Promise(resolve => {
+    if (!src) return resolve(null);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+function wrap(ctx, text, x, y, maxW, lineH) {
+  const words = String(text).split(' ');
+  let line = '', yy = y;
+  for (let n = 0; n < words.length; n++) {
+    const test = line + words[n] + ' ';
+    if (ctx.measureText(test).width > maxW && n > 0) {
+      ctx.fillText(line, x, yy); line = words[n] + ' '; yy += lineH;
+    } else line = test;
+  }
+  ctx.fillText(line, x, yy);
+}
+function fmtFullDate(d) {
+  const dt = d ? new Date(d) : new Date();
+  return dt.toLocaleDateString('es-AR', { day: '2-digit', month: 'long', year: 'numeric' });
+}
+async function renderCoupon(data) {
+  const W = 1080, H = 1700, PAD = 60;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const primary = TP_CONFIG.primaryColor || '#00E5D1';
+  const gymName = TP_CONFIG.gymName || 'GYM';
+
+  // Fondo
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+  bgGrad.addColorStop(0, '#0F0F18'); bgGrad.addColorStop(0.5, '#08080E'); bgGrad.addColorStop(1, '#050508');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+  // Halos
+  const halo = ctx.createRadialGradient(W * 0.85, 0, 0, W * 0.85, 0, 700);
+  halo.addColorStop(0, primary + '40'); halo.addColorStop(1, 'transparent');
+  ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
+  const halo2 = ctx.createRadialGradient(W * 0.15, H, 0, W * 0.15, H, 600);
+  halo2.addColorStop(0, primary + '20'); halo2.addColorStop(1, 'transparent');
+  ctx.fillStyle = halo2; ctx.fillRect(0, 0, W, H);
+
+  // Header
+  ctx.fillStyle = primary; ctx.fillRect(0, 0, W, 6);
+  ctx.fillStyle = primary; ctx.font = '700 26px Inter, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(gymName.toUpperCase(), PAD, 70);
+  ctx.fillStyle = '#5B5B6A'; ctx.font = '500 16px Inter, sans-serif'; ctx.textAlign = 'right';
+  ctx.fillText('TRAINER PARTNERS', W - PAD, 70);
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(PAD, 110); ctx.lineTo(W - PAD, 110); ctx.stroke();
+
+  // Logo marca
+  const logoBoxX = PAD, logoBoxY = 160, logoBoxSize = 140;
+  ctx.fillStyle = '#16161F'; roundRect(ctx, logoBoxX, logoBoxY, logoBoxSize, logoBoxSize, 22); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1; ctx.stroke();
+  const brandLogoImg = await loadImage(data.brand.logo);
+  if (brandLogoImg) {
+    ctx.save();
+    roundRect(ctx, logoBoxX + 8, logoBoxY + 8, logoBoxSize - 16, logoBoxSize - 16, 16);
+    ctx.clip();
+    ctx.drawImage(brandLogoImg, logoBoxX + 8, logoBoxY + 8, logoBoxSize - 16, logoBoxSize - 16);
+    ctx.restore();
+  } else {
+    ctx.fillStyle = primary; ctx.font = '800 70px Inter, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText((data.brand.nombre || '?').charAt(0).toUpperCase(), logoBoxX + logoBoxSize / 2, logoBoxY + logoBoxSize / 2);
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  // Categoría + nombre marca + descuento
+  const catX = logoBoxX + logoBoxSize + 28;
+  ctx.fillStyle = primary; ctx.font = '700 13px Inter, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText((data.brand.categoria || '').toUpperCase(), catX, 195);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '800 44px Inter, sans-serif';
+  let displayName = data.brand.nombre || '';
+  while (ctx.measureText(displayName).width > (W - catX - PAD) && displayName.length > 4) displayName = displayName.slice(0, -1);
+  if (displayName !== (data.brand.nombre || '')) displayName = displayName.slice(0, -1) + '…';
+  ctx.fillText(displayName, catX, 248);
+  const discText = (data.brand.descuento || '').toString();
+  const discFinal = /%/.test(discText) ? discText : discText + '%';
+  ctx.fillStyle = primary; ctx.font = '900 72px Inter, sans-serif';
+  ctx.fillText(discFinal, catX, 320);
+  ctx.fillStyle = '#8B8B9A'; ctx.font = '500 18px Inter, sans-serif';
+  ctx.fillText('OFF', catX + ctx.measureText(discFinal).width + 14, 320);
+
+  // Línea punteada + notches
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1; ctx.setLineDash([6, 8]);
+  ctx.beginPath(); ctx.moveTo(PAD, 380); ctx.lineTo(W - PAD, 380); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#08080E';
+  ctx.beginPath(); ctx.arc(0, 380, 24, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(W, 380, 24, 0, Math.PI * 2); ctx.fill();
+
+  // Descripción
+  if (data.brand.descripcion) {
+    ctx.fillStyle = '#B8B8C5'; ctx.font = '400 20px Inter, sans-serif'; ctx.textAlign = 'left';
+    wrap(ctx, data.brand.descripcion, PAD, 430, W - PAD * 2, 30);
+  }
+
+  // Datos usuario
+  const dataY = 540;
+  ctx.fillStyle = 'rgba(255,255,255,0.03)'; roundRect(ctx, PAD, dataY, W - PAD * 2, 280, 18); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1; ctx.stroke();
+  const colW = (W - PAD * 2 - 40) / 2;
+  function fieldBlock(label, value, x, y) {
+    ctx.fillStyle = '#5B5B6A'; ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(label.toUpperCase(), x, y);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '600 22px Inter, sans-serif';
+    let v = String(value || '—');
+    while (ctx.measureText(v).width > colW - 20 && v.length > 4) v = v.slice(0, -1);
+    if (v !== String(value || '—')) v = v.slice(0, -1) + '…';
+    ctx.fillText(v, x, y + 32);
+  }
+  const fullName = ((data.user.nombre || '') + ' ' + (data.user.apellido || '')).trim();
+  fieldBlock('Beneficiario', fullName || 'Socio', PAD + 24, dataY + 50);
+  fieldBlock('Teléfono', data.user.telefono || '—', PAD + 24 + colW + 20, dataY + 50);
+  fieldBlock('Email', data.user.email || '—', PAD + 24, dataY + 140);
+  fieldBlock('Emitido', fmtFullDate(data.fecha), PAD + 24 + colW + 20, dataY + 140);
+  fieldBlock('Gimnasio', gymName, PAD + 24, dataY + 230);
+
+  // QR
+  const qrY = 870, qrSize = 280, qrX = (W - qrSize) / 2;
+  ctx.fillStyle = '#FFFFFF'; roundRect(ctx, qrX, qrY, qrSize, qrSize, 20); ctx.fill();
+  if (typeof qrcode === 'function') {
+    const qr = qrcode(0, 'M'); qr.addData(data.couponCode); qr.make();
+    const cells = qr.getModuleCount(); const cellSize = (qrSize - 24) / cells;
+    ctx.fillStyle = '#000000';
+    for (let r = 0; r < cells; r++)
+      for (let c = 0; c < cells; c++)
+        if (qr.isDark(r, c)) ctx.fillRect(qrX + 12 + c * cellSize, qrY + 12 + r * cellSize, cellSize + 0.5, cellSize + 0.5);
+  }
+
+  // Código
+  ctx.fillStyle = '#5B5B6A'; ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('CÓDIGO DE CUPÓN', W / 2, qrY + qrSize + 50);
+  ctx.fillStyle = primary; ctx.font = '800 38px "SF Mono", monospace';
+  ctx.fillText(data.couponCode, W / 2, qrY + qrSize + 100);
+
+  // Footer
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(PAD, H - 130); ctx.lineTo(W - PAD, H - 130); ctx.stroke();
+  ctx.fillStyle = '#5B5B6A'; ctx.font = '500 14px Inter, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('Presentá este cupón en el local de la marca para validar el beneficio.', PAD, H - 90);
+  ctx.fillStyle = primary; ctx.font = '700 13px Inter, sans-serif';
+  ctx.fillText('TRAINER PARTNERS  ·  ' + gymName.toUpperCase(), PAD, H - 55);
+  ctx.fillStyle = '#3B3B4A'; ctx.font = '400 12px Inter, sans-serif'; ctx.textAlign = 'right';
+  ctx.fillText('Cupón único e intransferible · ' + new Date().getFullYear(), W - PAD, H - 55);
+
+  return { canvas, dataUrl: canvas.toDataURL('image/png', 1.0) };
+}
+
+async function generateCoupon(brandId) {
+  const brand = allBrands.find(b => b.id === brandId);
+  if (!brand) return;
+  const session = getSession();
+  const code = generateCode();
+  lastCode = code;
+  toast('Generando cupón...', 'info');
+  const result = await renderCoupon({ couponCode: code, brand, user: session, fecha: new Date().toISOString() });
+  lastCanvas = result.canvas;
+  try {
+    await API.createCoupon({ userId: session.id, brandId: brand.id, codigo: code, gymName: TP_CONFIG.gymName });
+  } catch (e) {
+    toast('Error al guardar: ' + e.message, 'err'); return;
+  }
+  const preview = document.getElementById('coupon-preview');
+  preview.innerHTML = '';
+  const img = document.createElement('img');
+  img.src = result.dataUrl; img.style.maxWidth = '100%'; img.style.borderRadius = '12px'; img.style.display = 'block';
+  preview.appendChild(img);
+  openModal('modal-coupon');
+  toast('Cupón generado ✨', 'ok');
+}
+function downloadPNG() {
+  if (!lastCanvas) return;
+  lastCanvas.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'cupon-' + (lastCode || 'trainer-partners') + '.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }, 'image/png', 1.0);
+}
+function downloadPDF() {
+  if (!lastCanvas || !window.jspdf) return;
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [85, 134] });
+  pdf.addImage(lastCanvas.toDataURL('image/png', 1.0), 'PNG', 0, 0, 85, 134);
+  pdf.save('cupon-' + (lastCode || 'trainer-partners') + '.pdf');
+}
+
+/* === HISTORY === */
+let myCoupons = [];
+async function loadHistory() {
+  const list = document.getElementById('history-list');
+  list.innerHTML = `<div class="tp-empty"><div class="ic">⏳</div>Cargando...</div>`;
+  try {
+    const session = getSession();
+    const res = await API.listMyCoupons(session.id);
+    myCoupons = res.coupons || [];
+    renderHistory();
+  } catch (e) {
+    list.innerHTML = `<div class="tp-empty"><div class="ic">⚠️</div>${escapeHtml(e.message)}</div>`;
+  }
+}
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  if (!myCoupons.length) {
+    list.innerHTML = `<div class="tp-empty">
+      <div class="ic">🎟️</div>
+      <div style="font-size:16px; margin-bottom: 14px;">Todavía no generaste cupones</div>
+      <button class="tp-btn tp-btn-primary" onclick="goView('catalog')">Ver beneficios</button>
+    </div>`;
+    return;
+  }
+  list.innerHTML = myCoupons.map((c, i) => {
+    const b = c.brand || {};
+    const desc = b.descuento || '';
+    const discDisplay = desc ? (/%/.test(desc) ? desc : desc + '%') : '';
+    const logoHtml = b.logo ? `<img src="${escapeHtml(b.logo)}" alt="">` : (b.nombre || '?').charAt(0).toUpperCase();
+    return `
+      <div class="tp-coupon-row">
+        <div class="logo">${logoHtml}</div>
+        <div class="info">
+          <div class="name">${escapeHtml(b.nombre || 'Marca')}</div>
+          <div class="meta">
+            <span>${escapeHtml(b.categoria || '')}</span>
+            <span>${escapeHtml(discDisplay)} OFF</span>
+            <span>${fmtDate(c.fecha)}</span>
+            <span class="tp-status-pill ${String(c.estado).toLowerCase()==='activo' ? 'on':'off'}">${escapeHtml(c.estado || '')}</span>
+          </div>
+        </div>
+        <code class="code">${escapeHtml(c.codigo)}</code>
+        <button class="tp-btn tp-btn-secondary tp-btn-sm" onclick="showHistoryCoupon(${i})">Ver / Descargar</button>
+      </div>
+    `;
+  }).join('');
+}
+async function showHistoryCoupon(i) {
+  const c = myCoupons[i];
+  if (!c || !c.brand) return;
+  const session = getSession();
+  lastCode = c.codigo;
+  toast('Reconstruyendo cupón...', 'info');
+  const res = await renderCoupon({ couponCode: c.codigo, brand: c.brand, user: session, fecha: c.fecha });
+  lastCanvas = res.canvas;
+  const preview = document.getElementById('coupon-preview');
+  preview.innerHTML = '';
+  const img = document.createElement('img');
+  img.src = res.dataUrl; img.style.maxWidth = '100%'; img.style.borderRadius = '12px'; img.style.display = 'block';
+  preview.appendChild(img);
+  openModal('modal-coupon');
+}
+
+/* === ADMIN === */
+let adminBrands = [];
+function switchAdminTab(t) {
+  document.querySelectorAll('[data-atab]').forEach(b => b.classList.toggle('active', b.dataset.atab === t));
+  ['dashboard', 'brands', 'coupons'].forEach(n => document.getElementById('atab-' + n).classList.toggle('tp-hidden', n !== t));
+  if (t === 'dashboard') loadStats();
+  if (t === 'brands') loadAdminBrands();
+  if (t === 'coupons') loadAdminCoupons();
+}
+async function loadStats() {
+  const grid = document.getElementById('stats-grid');
+  grid.innerHTML = '<div class="tp-stat"><div class="tp-stat-label">Cargando...</div></div>';
+  try {
+    const res = await API.stats();
+    grid.innerHTML = `
+      <div class="tp-stat"><div class="tp-stat-label">Socios registrados</div><div class="tp-stat-value">${res.users}</div></div>
+      <div class="tp-stat"><div class="tp-stat-label">Marcas totales</div><div class="tp-stat-value">${res.brands} <span style="font-size:14px; color:var(--tp-text-muted)">/ ${res.brandsActive} activas</span></div></div>
+      <div class="tp-stat"><div class="tp-stat-label">Cupones emitidos</div><div class="tp-stat-value"><span class="accent">${res.coupons}</span></div></div>
+      <div class="tp-stat"><div class="tp-stat-label">Últimos 7 días</div><div class="tp-stat-value">${res.couponsLast7}</div><div class="tp-stat-trend">cupones esta semana</div></div>
+      <div class="tp-stat" style="grid-column: span 2;"><div class="tp-stat-label">Marca más generada</div><div class="tp-stat-value" style="font-size:24px;">${escapeHtml(res.topBrand)} <span style="font-size:14px; color:var(--tp-text-muted)">· ${res.topBrandCount || 0} cupones</span></div></div>
+    `;
+  } catch (e) {
+    grid.innerHTML = `<div class="tp-stat"><div class="tp-stat-label">Error</div><div class="tp-stat-value" style="font-size:14px; color:var(--tp-danger)">${escapeHtml(e.message)}</div></div>`;
+  }
+}
+async function loadAdminBrands() {
+  const tbody = document.querySelector('#brands-table tbody');
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 40px;">Cargando...</td></tr>';
+  try {
+    const res = await API.listBrands();
+    adminBrands = res.brands || [];
+    if (!adminBrands.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 40px; color: var(--tp-text-muted);">No hay marcas. Tocá "Nueva marca" para empezar.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = adminBrands.map(b => {
+      const logoHtml = b.logo
+        ? `<img src="${escapeHtml(b.logo)}" style="width:36px; height:36px; border-radius:8px; object-fit:cover;">`
+        : `<div style="width:36px; height:36px; border-radius:8px; background:var(--tp-surface); display:flex; align-items:center; justify-content:center; font-weight:700;">${(b.nombre||'?').charAt(0).toUpperCase()}</div>`;
+      const isOn = String(b.estado).toLowerCase() === 'activo';
+      return `
+        <tr>
+          <td>${logoHtml}</td>
+          <td><strong>${escapeHtml(b.nombre || '')}</strong></td>
+          <td>${escapeHtml(b.categoria || '')}</td>
+          <td><strong style="color: var(--tp-primary)">${escapeHtml(b.descuento || '')}</strong></td>
+          <td><span class="tp-status-pill ${isOn ? 'on' : 'off'}">${b.estado}</span></td>
+          <td>
+            <button class="tp-btn tp-btn-secondary tp-btn-sm" onclick="editBrand('${b.id}')">Editar</button>
+            <button class="tp-btn tp-btn-secondary tp-btn-sm" onclick="toggleBrand('${b.id}')">${isOn ? 'Desactivar' : 'Activar'}</button>
+            <button class="tp-btn tp-btn-danger tp-btn-sm" onclick="deleteBrand('${b.id}')">Eliminar</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 40px; color: var(--tp-danger);">${escapeHtml(e.message)}</td></tr>`;
+  }
+}
+function openBrandModal() {
+  document.getElementById('brand-modal-title').textContent = 'Nueva marca';
+  ['b-id','b-logo','b-nombre','b-categoria','b-descuento','b-link','b-descripcion'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('b-estado').value = 'activo';
+  openModal('modal-brand');
+}
+function editBrand(id) {
+  const b = adminBrands.find(x => x.id === id);
+  if (!b) return;
+  document.getElementById('brand-modal-title').textContent = 'Editar marca';
+  document.getElementById('b-id').value = b.id;
+  document.getElementById('b-logo').value = b.logo || '';
+  document.getElementById('b-nombre').value = b.nombre || '';
+  document.getElementById('b-categoria').value = b.categoria || '';
+  document.getElementById('b-descuento').value = b.descuento || '';
+  document.getElementById('b-link').value = b.link || '';
+  document.getElementById('b-descripcion').value = b.descripcion || '';
+  document.getElementById('b-estado').value = String(b.estado || 'activo').toLowerCase();
+  openModal('modal-brand');
+}
+async function saveBrand() {
+  const id = document.getElementById('b-id').value;
+  const data = {
+    id,
+    logo: document.getElementById('b-logo').value.trim(),
+    nombre: document.getElementById('b-nombre').value.trim(),
+    categoria: document.getElementById('b-categoria').value.trim(),
+    descuento: document.getElementById('b-descuento').value.trim(),
+    link: document.getElementById('b-link').value.trim(),
+    descripcion: document.getElementById('b-descripcion').value.trim(),
+    estado: document.getElementById('b-estado').value,
+  };
+  if (!data.nombre) { toast('Falta el nombre', 'err'); return; }
+  const btn = document.getElementById('b-save');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="tp-loader"></span> Guardando...';
+  try {
+    if (id) await API.updateBrand(data);
+    else    await API.createBrand(data);
+    toast('Marca guardada ✓', 'ok');
+    closeModal('modal-brand');
+    loadAdminBrands();
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Guardar';
+  }
+}
+async function toggleBrand(id) {
+  try { await API.toggleBrand(id); toast('Estado actualizado', 'ok'); loadAdminBrands(); }
+  catch (e) { toast(e.message, 'err'); }
+}
+async function deleteBrand(id) {
+  if (!confirm('¿Eliminar marca? Esta acción no se puede deshacer.')) return;
+  try { await API.deleteBrand(id); toast('Marca eliminada', 'ok'); loadAdminBrands(); }
+  catch (e) { toast(e.message, 'err'); }
+}
+async function loadAdminCoupons() {
+  const tbody = document.querySelector('#coupons-table tbody');
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 40px;">Cargando...</td></tr>';
+  try {
+    const res = await API.listAllCoupons();
+    const list = res.coupons || [];
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 40px; color: var(--tp-text-muted);">Aún no se generaron cupones.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map(c => `
+      <tr>
+        <td><code style="color: var(--tp-primary); font-family: 'SF Mono', monospace;">${escapeHtml(c.codigo)}</code></td>
+        <td>${escapeHtml((c.user && (c.user.nombre + ' ' + (c.user.apellido||''))) || '—')}</td>
+        <td>${escapeHtml((c.brand && c.brand.nombre) || '—')}</td>
+        <td><strong style="color: var(--tp-primary)">${escapeHtml((c.brand && c.brand.descuento) || '')}</strong></td>
+        <td>${fmtDate(c.fecha)}</td>
+        <td><span class="tp-status-pill ${String(c.estado).toLowerCase()==='activo'?'on':'off'}">${escapeHtml(c.estado || '')}</span></td>
+      </tr>
+    `).join('');
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 40px; color: var(--tp-danger);">${escapeHtml(e.message)}</td></tr>`;
+  }
+}
+
+/* === START === */
+(function start() {
+  // Enter al loguear
+  document.getElementById('login-pw').addEventListener('keypress', e => { if (e.key === 'Enter') doLogin(); });
+  document.getElementById('r-pw').addEventListener('keypress', e => { if (e.key === 'Enter') doRegister(); });
+  // Si ya hay sesión, entrar directo
+  if (getSession()) enterApp();
+})();
+</script>
+</body>
+</html>
